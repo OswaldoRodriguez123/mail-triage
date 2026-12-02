@@ -1,7 +1,6 @@
 import argparse
 import getpass
 import json
-import os
 import re
 import secrets
 import sys
@@ -13,8 +12,6 @@ from mail_triage.classifier import ClefClient
 from mail_triage.config import load_config
 from mail_triage.graph import GraphClient, GraphError
 from mail_triage.http import UrllibHttp
-from mail_triage.providers.base import ProviderError
-from mail_triage.providers.factory import get_provider
 from mail_triage.keychain import (
     CLOUDFLARE_ACCOUNT_ID,
     CLOUDFLARE_TOKEN,
@@ -23,6 +20,8 @@ from mail_triage.keychain import (
     MacKeychain,
 )
 from mail_triage.pipeline import rescue_allowed, scan, scan_inbox
+from mail_triage.providers.base import ProviderError
+from mail_triage.providers.factory import get_provider
 from mail_triage.purge import feedback, parse_selection, purge, undo
 from mail_triage.rdap import domain_age_days
 from mail_triage.report import load, render
@@ -85,10 +84,9 @@ def build_context(args) -> SimpleNamespace:
         raise AuthError(SETUP_STEPS)
     state_dir = Path(cfg.state_dir)
     state_dir.mkdir(parents=True, exist_ok=True)
-    try:
-        os.chmod(state_dir, 0o700)
-    except OSError:
-        pass
+    import contextlib
+    with contextlib.suppress(OSError):
+        state_dir.chmod(0o700)
     keychain = MacKeychain()
     http = UrllibHttp()
     auth = Auth(http, keychain, cfg.client_id)

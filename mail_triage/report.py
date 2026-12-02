@@ -5,7 +5,7 @@ import json
 import os
 import secrets
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
@@ -55,7 +55,7 @@ class RunReport:
     def code_matches(self, code: str, now: datetime | None = None) -> bool:
         if not code:
             return False
-        now = now or datetime.now(timezone.utc)
+        now = now or datetime.now(UTC)
         if _aware(now) > self.expires_at:
             return False
         return hmac.compare_digest(_hash(code, self.secret), self.code_hash)
@@ -63,7 +63,7 @@ class RunReport:
 
 def build_report(items, has_more: bool, mode: str, now: datetime | None = None,
                  secret: bytes | None = None):
-    now = now or datetime.now(timezone.utc)
+    now = now or datetime.now(UTC)
     items = tuple(items)
     code = "".join(secrets.choice(CODE_ALPHABET) for _ in range(CODE_LENGTH))
     run_id = f"{now.strftime('%Y%m%dT%H%M%S')}-{secrets.token_hex(3)}"
@@ -275,10 +275,9 @@ def _mac(secret: bytes | None, data: bytes) -> str:
 
 def _mkdir_private(directory: Path) -> None:
     directory.mkdir(parents=True, exist_ok=True)
-    try:
-        os.chmod(directory, 0o700)
-    except OSError:
-        pass
+    import contextlib
+    with contextlib.suppress(OSError):
+        directory.chmod(0o700)
 
 
 def _write_private(path: Path, text: str) -> None:
@@ -293,4 +292,4 @@ def _write_private(path: Path, text: str) -> None:
 
 
 def _aware(value: datetime) -> datetime:
-    return value if value.tzinfo else value.replace(tzinfo=timezone.utc)
+    return value if value.tzinfo else value.replace(tzinfo=UTC)

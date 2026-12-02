@@ -1,23 +1,27 @@
 import hashlib
-import io
 import json
-import os
 import stat
 import unittest
 import urllib.error
 import urllib.request
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 from unittest import mock
 
+import mail_triage.cli as cli
 from mail_triage.graph import GraphClient, GraphError
-from mail_triage.http import MAX_BODY_BYTES, HttpError, HttpResponse, UrllibHttp, _StripAuthRedirectHandler
+from mail_triage.http import (
+    MAX_BODY_BYTES,
+    HttpError,
+    HttpResponse,
+    UrllibHttp,
+    _StripAuthRedirectHandler,
+)
 from mail_triage.keychain import MacKeychain
 from mail_triage.rdap import domain_age_days
 from mail_triage.report import ReportItem, build_report, load, save
 from mail_triage.store import Store
-import mail_triage.cli as cli
-from types import SimpleNamespace
 
 
 def item(n=1, bucket="delete", message_id="m1"):
@@ -69,14 +73,12 @@ class KeyedDigestTest(unittest.TestCase):
 
 class RunIdTraversalTest(unittest.TestCase):
     def test_absolute_run_id_rejected(self):
-        with TemporaryDirectory() as tmp:
-            with self.assertRaises(ValueError):
-                load("/etc/passwd", Path(tmp), secret=SECRET)
+        with TemporaryDirectory() as tmp, self.assertRaises(ValueError):
+            load("/etc/passwd", Path(tmp), secret=SECRET)
 
     def test_dotdot_run_id_rejected(self):
-        with TemporaryDirectory() as tmp:
-            with self.assertRaises(ValueError):
-                load("../../outside", Path(tmp), secret=SECRET)
+        with TemporaryDirectory() as tmp, self.assertRaises(ValueError):
+            load("../../outside", Path(tmp), secret=SECRET)
 
     def test_cli_helper_rejects_bad_run_id(self):
         with TemporaryDirectory() as tmp:
@@ -91,9 +93,9 @@ class PrivateFilePermsTest(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             report, _ = build_report([item()], False, "rules", secret=SECRET)
             path = save(report, Path(tmp) / "runs")
-            dir_mode = stat.S_IMODE(os.stat(path.parent).st_mode)
-            json_mode = stat.S_IMODE(os.stat(path).st_mode)
-            csv_mode = stat.S_IMODE(os.stat(path.parent / "report.csv").st_mode)
+            dir_mode = stat.S_IMODE(path.parent.stat().st_mode)
+            json_mode = stat.S_IMODE(path.stat().st_mode)
+            csv_mode = stat.S_IMODE((path.parent / "report.csv").stat().st_mode)
             self.assertEqual(dir_mode, 0o700)
             self.assertEqual(json_mode, 0o600)
             self.assertEqual(csv_mode, 0o600)
@@ -102,7 +104,7 @@ class PrivateFilePermsTest(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             db = Path(tmp) / "state.db"
             Store(db).init()
-            self.assertEqual(stat.S_IMODE(os.stat(db).st_mode), 0o600)
+            self.assertEqual(stat.S_IMODE(db.stat().st_mode), 0o600)
 
 
 class _FakeRawResponse:

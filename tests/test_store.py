@@ -1,6 +1,6 @@
 import unittest
-from tempfile import TemporaryDirectory
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from mail_triage.store import Store
 
@@ -31,7 +31,7 @@ class StoreTest(unittest.TestCase):
         self.assertFalse(self.store.promote("spam.test", "block"))
 
     def test_same_message_twice_does_not_promote(self):
-        for i in range(3):
+        for _i in range(3):
             self.add_feedback("run1", "msg1", "spam.test", "block")
         self.assertFalse(self.store.promote("spam.test", "block"))
 

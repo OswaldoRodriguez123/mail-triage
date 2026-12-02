@@ -233,7 +233,7 @@ class InboxAuditTest(unittest.TestCase):
         self.assertEqual(self.graph.moves, [])
 
     def test_scan_inbox_does_not_trust_senders_already_in_inbox(self):
-        self.graph.inbox_domains = lambda days: {"coinbase-security.xyz"}
+        self.graph.inbox_domains = lambda _days: {"coinbase-security.xyz"}
         self.graph.messages = [fixtures.coinbase_lookalike()]
         report, _ = self.scan_inbox()
         self.assertEqual(report.items[0].bucket, "delete")

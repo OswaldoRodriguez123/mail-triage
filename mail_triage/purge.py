@@ -1,8 +1,7 @@
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from mail_triage.graph import DELETED, INBOX, JUNK, GraphError
-from mail_triage.providers.base import DELETED as PROV_DELETED, INBOX as PROV_INBOX, ProviderError
 
 ABORT_AFTER_FAILURES = 3
 
@@ -55,13 +54,13 @@ def parse_selection(
     return Selection(delete_numbers, rescue_numbers)
 
 
-def purge(cfg, graph, store, report, code, selection: Selection, now=None) -> PurgeResult:
+def purge(_cfg, graph, store, report, code, selection: Selection, now=None) -> PurgeResult:
     if not report.code_matches(code, now):
         return PurgeResult([], [], False)
     if not selection.delete and not selection.rescue:
         raise ValueError("selección vacía")
 
-    now = now or datetime.now(timezone.utc)
+    now = now or datetime.now(UTC)
     now_iso = now.isoformat(timespec="seconds")
     inbox_mode = report.mode.startswith("inbox")
     if inbox_mode and selection.rescue:
@@ -108,7 +107,7 @@ def purge(cfg, graph, store, report, code, selection: Selection, now=None) -> Pu
     return PurgeResult(moved, failed, False)
 
 
-def undo(cfg, graph, store, report, message_n: int | None = None) -> PurgeResult:
+def undo(_cfg, graph, store, report, message_n: int | None = None) -> PurgeResult:
     # An inbox purge moved mail to Junk, so undo must restore it to the Inbox.
     # It also never learned rules, so rules must not be touched.
     inbox_mode = report.mode.startswith("inbox")
@@ -129,13 +128,13 @@ def undo(cfg, graph, store, report, message_n: int | None = None) -> PurgeResult
     return PurgeResult(moved, failed, False)
 
 
-def feedback(cfg, graph, store, report, n: int, verdict: str, *, rescue: bool = False) -> str:
+def feedback(_cfg, graph, store, report, n: int, verdict: str, *, rescue: bool = False) -> str:
     item = next((entry for entry in report.items if entry.n == n), None)
     if item is None:
         raise ValueError(f"no existe el mensaje {n} en la corrida {report.run_id}")
 
     rule_value = _rule_value(verdict)
-    now_iso = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    now_iso = datetime.now(UTC).isoformat(timespec="seconds")
     store.record_decision(
         report.run_id,
         n,

@@ -1,6 +1,6 @@
 import unittest
 
-from mail_triage.graph import GraphClient, GraphError, DELETED
+from mail_triage.graph import DELETED, GraphClient, GraphError
 from mail_triage.http import HttpResponse
 
 

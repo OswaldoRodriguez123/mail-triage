@@ -9,11 +9,7 @@ COMPOUND_SUFFIXES = frozenset({
     "co.uk", "org.mx", "gob.mx", "com.au",
 })
 
-DEFAULT_BRANDS = frozenset("""
-netflix amazon paypal microsoft apple google facebook instagram whatsapp
-bbva santander hsbc citibanamex oxxo mercadolibre dhl fedex ups vivo
-claro telcel medicare coinbase binance steam spotify disney uber rappi stripe
-""".split())
+DEFAULT_BRANDS = frozenset(["netflix", "amazon", "paypal", "microsoft", "apple", "google", "facebook", "instagram", "whatsapp", "bbva", "santander", "hsbc", "citibanamex", "oxxo", "mercadolibre", "dhl", "fedex", "ups", "vivo", "claro", "telcel", "medicare", "coinbase", "binance", "steam", "spotify", "disney", "uber", "rappi", "stripe"])
 
 # Invisible characters used to obfuscate brand names.
 _INVISIBLE_CHARS = frozenset(
@@ -59,43 +55,11 @@ def normalize_for_matching(text: str) -> str:
 VOWELS = frozenset("aeiouy")
 
 STOPWORDS = {
-    "es": frozenset("""
-    el la los las un una unos unas de del que y en se por para con no su al es
-    lo como más pero sus le ya este esta entre cuando muy sin sobre también me
-    hasta hay donde desde todo nos durante todos uno les ni contra otros eso
-    ante ellos esto antes algunos qué unos yo otro otras otra él tanto esa
-    estos mucho quienes nada muchos cual poco ella estar estas algunas algo
-    nosotros mi mis tú te ti tu tus ellas os mío mía
-    """.split()),
-    "en": frozenset("""
-    the and of to in is you that it was for on are as with his they at be this
-    have from or one had by word but not what all were we when your can said
-    there use an each which she do how their if will up other about out many
-    then them these so some her would make like him into time has look two
-    more write go see number no way could people my than first been call who
-    its now find long down day did get come made may part
-    """.split()),
-    "pt": frozenset("""
-    um uma de do da dos das em no na nos nas por para com que não se ao aos
-    mais mas como foi ser tem seu sua seus suas ou quando muito já está também
-    só pelo pela até isso ela ele entre depois sem mesmo ter quem nas esse eles
-    você essa num nem suas meu às minha numa pelos elas qual nós lhe deles
-    essas esses pelas este fosse dele tu vocês vos lhes meus minhas teu tua
-    teus tuas nosso nossa nossos nossas dela delas esta estes estas aquele
-    aquela agora precisa pagamento acesse disponível regularização imediata
-    acordo liberado senha obrigado prezado conta
-    """.split()),
-    "it": frozenset("""
-    il lo gli le un uno una di del della dei degli delle al allo alla ai agli
-    alle da dal dallo dalla dai dagli dalle nel nello nella nei negli nelle
-    con sul sullo sulla sui sugli sulle per tra fra che non più come anche ma
-    se questo questa sono essere stato
-    """.split()),
-    "fr": frozenset("""
-    les une des du et est que qui dans pour pas au aux ce ces cette ils elles
-    on nous vous je avec sur son sa ses mais plus ne par comme tout votre vos
-    notre nos leur leurs
-    """.split()),
+    "es": frozenset(["el", "la", "los", "las", "un", "una", "unos", "unas", "de", "del", "que", "y", "en", "se", "por", "para", "con", "no", "su", "al", "es", "lo", "como", "más", "pero", "sus", "le", "ya", "este", "esta", "entre", "cuando", "muy", "sin", "sobre", "también", "me", "hasta", "hay", "donde", "desde", "todo", "nos", "durante", "todos", "uno", "les", "ni", "contra", "otros", "eso", "ante", "ellos", "esto", "antes", "algunos", "qué", "unos", "yo", "otro", "otras", "otra", "él", "tanto", "esa", "estos", "mucho", "quienes", "nada", "muchos", "cual", "poco", "ella", "estar", "estas", "algunas", "algo", "nosotros", "mi", "mis", "tú", "te", "ti", "tu", "tus", "ellas", "os", "mío", "mía"]),
+    "en": frozenset(["the", "and", "of", "to", "in", "is", "you", "that", "it", "was", "for", "on", "are", "as", "with", "his", "they", "at", "be", "this", "have", "from", "or", "one", "had", "by", "word", "but", "not", "what", "all", "were", "we", "when", "your", "can", "said", "there", "use", "an", "each", "which", "she", "do", "how", "their", "if", "will", "up", "other", "about", "out", "many", "then", "them", "these", "so", "some", "her", "would", "make", "like", "him", "into", "time", "has", "look", "two", "more", "write", "go", "see", "number", "no", "way", "could", "people", "my", "than", "first", "been", "call", "who", "its", "now", "find", "long", "down", "day", "did", "get", "come", "made", "may", "part"]),
+    "pt": frozenset(["um", "uma", "de", "do", "da", "dos", "das", "em", "no", "na", "nos", "nas", "por", "para", "com", "que", "não", "se", "ao", "aos", "mais", "mas", "como", "foi", "ser", "tem", "seu", "sua", "seus", "suas", "ou", "quando", "muito", "já", "está", "também", "só", "pelo", "pela", "até", "isso", "ela", "ele", "entre", "depois", "sem", "mesmo", "ter", "quem", "nas", "esse", "eles", "você", "essa", "num", "nem", "suas", "meu", "às", "minha", "numa", "pelos", "elas", "qual", "nós", "lhe", "deles", "essas", "esses", "pelas", "este", "fosse", "dele", "tu", "vocês", "vos", "lhes", "meus", "minhas", "teu", "tua", "teus", "tuas", "nosso", "nossa", "nossos", "nossas", "dela", "delas", "esta", "estes", "estas", "aquele", "aquela", "agora", "precisa", "pagamento", "acesse", "disponível", "regularização", "imediata", "acordo", "liberado", "senha", "obrigado", "prezado", "conta"]),
+    "it": frozenset(["il", "lo", "gli", "le", "un", "uno", "una", "di", "del", "della", "dei", "degli", "delle", "al", "allo", "alla", "ai", "agli", "alle", "da", "dal", "dallo", "dalla", "dai", "dagli", "dalle", "nel", "nello", "nella", "nei", "negli", "nelle", "con", "sul", "sullo", "sulla", "sui", "sugli", "sulle", "per", "tra", "fra", "che", "non", "più", "come", "anche", "ma", "se", "questo", "questa", "sono", "essere", "stato"]),
+    "fr": frozenset(["les", "une", "des", "du", "et", "est", "que", "qui", "dans", "pour", "pas", "au", "aux", "ce", "ces", "cette", "ils", "elles", "on", "nous", "vous", "je", "avec", "sur", "son", "sa", "ses", "mais", "plus", "ne", "par", "comme", "tout", "votre", "vos", "notre", "nos", "leur", "leurs"]),
 }
 
 URL_RE = re.compile(r"https?://[^\s<>\"')]+", re.IGNORECASE)
@@ -197,9 +161,7 @@ def is_brand_domain(
         return False
     if len(labels) == 2 and rest not in suffixes:
         return False
-    if any(label in suspicious_tlds for label in labels):
-        return False
-    return True
+    return not any(label in suspicious_tlds for label in labels)
 
 
 def is_random_sender(local: str, domain: str) -> bool:

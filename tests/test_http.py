@@ -1,6 +1,6 @@
 import unittest
 
-from mail_triage.http import HttpResponse, UrllibHttp
+from mail_triage.http import HttpResponse
 
 
 class HttpTest(unittest.TestCase):
