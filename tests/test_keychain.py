@@ -3,8 +3,8 @@ import unittest
 import uuid
 from unittest import mock
 
-from mail_triage.keychain import MacKeychain, MemoryStore
 from mail_triage import keychain
+from mail_triage.keychain import MacKeychain, MemoryStore
 
 DARWIN = sys.platform == "darwin"
 
@@ -88,10 +88,9 @@ class KeychainLongSecretTest(unittest.TestCase):
         self.addCleanup(self._cleanup)
 
     def _cleanup(self):
-        try:
+        import contextlib
+        with contextlib.suppress(RuntimeError):
             self.store.delete(self.account)
-        except RuntimeError:
-            pass
 
     def test_stores_secrets_longer_than_128_chars(self):
         # `security ... -w` reads at most 128 characters from stdin, which

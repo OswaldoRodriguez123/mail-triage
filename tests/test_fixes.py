@@ -64,11 +64,12 @@ class StoreFixTest(unittest.TestCase):
 
 class CliFixTest(unittest.TestCase):
     def test_purge_invalid_code_returns_2(self):
+        import io
+        from contextlib import redirect_stderr, redirect_stdout
+        from unittest import mock
+
         from mail_triage import cli
         from mail_triage.report import ReportItem, build_report
-        import io
-        from contextlib import redirect_stdout, redirect_stderr
-        from unittest import mock
 
         items = [ReportItem(1, "m1", "a", "x@y.test", "y.test", "delete", 0.9, (), None)]
         report, _ = build_report(items, False, "rules")

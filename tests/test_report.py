@@ -1,6 +1,6 @@
 import json
 import unittest
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -14,7 +14,7 @@ def item(n=1, bucket="delete"):
 
 class ReportTest(unittest.TestCase):
     def test_code_matches_and_expires(self):
-        now = datetime(2026, 11, 7, 12, 0, tzinfo=timezone.utc)
+        now = datetime(2026, 11, 7, 12, 0, tzinfo=UTC)
         report, code = build_report([item()], False, "rules", now=now)
         self.assertTrue(report.code_matches(code, now=now))
         self.assertFalse(report.code_matches(code, now=now + timedelta(minutes=61)))

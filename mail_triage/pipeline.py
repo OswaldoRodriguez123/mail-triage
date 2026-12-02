@@ -1,4 +1,4 @@
-from datetime import date, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 from mail_triage.classifier import ClefDecision, refine
@@ -33,7 +33,7 @@ def scan(
     now: datetime | None = None,
     secret: bytes | None = None,
 ):
-    now = now or datetime.now(timezone.utc)
+    now = now or datetime.now(UTC)
     now_iso = now.isoformat(timespec="seconds")
     store.mark_scan_day(now.date().isoformat(), now_iso)
 
@@ -105,7 +105,7 @@ def scan_inbox(
     secret: bytes | None = None,
 ):
     """Read-only audit of the Inbox: never moves mail, never trusts the Inbox itself."""
-    now = now or datetime.now(timezone.utc)
+    now = now or datetime.now(UTC)
     now_iso = now.isoformat(timespec="seconds")
     store.mark_scan_day(now.date().isoformat(), now_iso)
 
@@ -186,7 +186,7 @@ def rescue_allowed(graph, store, now=None) -> list[tuple[str, str]]:
     allow = {domain for domain, verdict in store.rules().items() if verdict == "allow"}
     if not allow:
         return []
-    now = now or datetime.now(timezone.utc)
+    now = now or datetime.now(UTC)
     now_iso = now.isoformat(timespec="seconds")
     moved: list[tuple[str, str]] = []
     for message in graph.list_junk_senders():

@@ -1,6 +1,6 @@
 import unittest
 
-from mail_triage.auth import Auth, AuthError, DeviceCode
+from mail_triage.auth import Auth, AuthError
 from mail_triage.http import HttpResponse
 from mail_triage.keychain import MemoryStore
 

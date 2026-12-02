@@ -1,5 +1,5 @@
 import urllib.parse
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 from mail_triage.http import HttpClient, origin_of
 
@@ -126,7 +126,7 @@ class GraphClient:
         return messages, False
 
     def list_inbox(self, lookback_days: int, max_items, skip_ids) -> tuple[list[dict], bool]:
-        since = datetime.now(timezone.utc) - timedelta(days=lookback_days)
+        since = datetime.now(UTC) - timedelta(days=lookback_days)
         messages: list[dict] = []
         for page in self._iter_pages(
             INBOX,
@@ -166,7 +166,7 @@ class GraphClient:
     def inbox_domains(self, lookback_days: int) -> set[str]:
         from mail_triage.evidence import registrable_domain
 
-        since = datetime.now(timezone.utc) - timedelta(days=lookback_days)
+        since = datetime.now(UTC) - timedelta(days=lookback_days)
         path = f"/me/mailFolders/{INBOX}/messages"
         params = {
             "$select": "from",

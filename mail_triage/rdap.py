@@ -1,5 +1,5 @@
 import re
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from urllib.parse import quote
 
 from mail_triage.http import UrllibHttp
@@ -29,7 +29,7 @@ def domain_age_days(domain: str, fetch=None, today=None) -> int | None:
         if not registered:
             return None
         registered_on = _as_date(registered)
-        reference = _as_date(today) if today is not None else datetime.now(timezone.utc).date()
+        reference = _as_date(today) if today is not None else datetime.now(UTC).date()
         if registered_on is None or reference is None:
             return None
         return max((reference - registered_on).days, 0)
